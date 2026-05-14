@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://floresta001"]
+
+[ext_resource type="Texture2D" uid="uid://dkvbvhfdyqmq3" path="res://ProjetoPrincipal/Cenarios/FlorestaInicial/Texturas/parallax-demon-woods-bg.png" id="1_bg"]
+[ext_resource type="Texture2D" uid="uid://b6gwut7lwr5rp" path="res://ProjetoPrincipal/Cenarios/FlorestaInicial/Texturas/parallax-demon-woods-far-trees.png" id="2_far"]
+[ext_resource type="Texture2D" uid="uid://b1jh8s05dwfqx" path="res://ProjetoPrincipal/Cenarios/FlorestaInicial/Texturas/parallax-demon-woods-mid-trees.png" id="3_mid"]
+[ext_resource type="Texture2D" uid="uid://b62ccxor1e053" path="res://ProjetoPrincipal/Cenarios/FlorestaInicial/Texturas/parallax-demon-woods-close-trees.png" id="4_close"]
+[ext_resource type="PackedScene" uid="uid://bsg0351mx3b4u" path="res://addons/MetroidvaniaSystem/Nodes/RoomInstance.tscn" id="5_room"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_chao"]
+size = Vector2(2000, 149)
+
+[node name="Map" type="Node2D" unique_id=194419645]
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=1923442235]
+
+[node name="Layer1_BG" type="ParallaxLayer" parent="ParallaxBackground" unique_id=1927231788]
+motion_scale = Vector2(0.05, 1)
+motion_mirroring = Vector2(928, 0)
+
+[node name="Sprite" type="Sprite2D" parent="ParallaxBackground/Layer1_BG" unique_id=665125889]
+position = Vector2(483, 360)
+scale = Vector2(2, 2)
+texture = ExtResource("1_bg")
+
+[node name="Layer2_Far" type="ParallaxLayer" parent="ParallaxBackground" unique_id=656129369]
+motion_scale = Vector2(0.2, 1)
+motion_mirroring = Vector2(928, 0)
+
+[node name="Sprite" type="Sprite2D" parent="ParallaxBackground/Layer2_Far" unique_id=39408798]
+position = Vector2(600, 357)
+scale = Vector2(2, 2)
+texture = ExtResource("2_far")
+
+[node name="Layer3_Mid" type="ParallaxLayer" parent="ParallaxBackground" unique_id=730162458]
+motion_scale = Vector2(0.5, 1)
+motion_mirroring = Vector2(928, 0)
+
+[node name="Sprite" type="Sprite2D" parent="ParallaxBackground/Layer3_Mid" unique_id=1038882851]
+position = Vector2(595, 434)
+scale = Vector2(2, 2)
+texture = ExtResource("3_mid")
+
+[node name="Layer4_Close" type="ParallaxLayer" parent="ParallaxBackground" unique_id=1675477792]
+motion_scale = Vector2(0.8, 1)
+motion_mirroring = Vector2(928, 0)
+
+[node name="Sprite" type="Sprite2D" parent="ParallaxBackground/Layer4_Close" unique_id=1771785676]
+position = Vector2(595, 452)
+scale = Vector2(2, 2)
+texture = ExtResource("4_close")
+
+[node name="Plataformas" type="StaticBody2D" parent="." unique_id=527051400]
+
+[node name="Chao" type="CollisionShape2D" parent="Plataformas" unique_id=2093353314]
+position = Vector2(1000, 708.5)
+shape = SubResource("RectangleShape2D_chao")
+
+[node name="VisualChao" type="ColorRect" parent="Plataformas" unique_id=1288869598]
+offset_top = 634.0
+offset_right = 2000.0
+offset_bottom = 705.0
+color = Color(0.12, 0.08, 0.14, 1)
+
+[node name="RoomInstance" parent="." unique_id=1788032702 instance=ExtResource("5_room")]
+
+[node name="SavePoint" type="Marker2D" parent="." unique_id=2025798870]
+position = Vector2(432, 588)

@@ -1,0 +1,248 @@
+[gd_scene format=3 uid="uid://c3xqaietfgs7l"]
+
+[ext_resource type="Script" uid="uid://btgvo27tngq4o" path="res://ProjetoPrincipal/Pergaminhos/NucleoDoJogo.gd" id="1_xdpfu"]
+[ext_resource type="PackedScene" uid="uid://xpbhai8nlgtx" path="res://ProjetoPrincipal/SamuraiRenegado.tscn" id="2_bam1a"]
+[ext_resource type="Script" uid="uid://828mq01q2o0b" path="res://Cenas/Interface/UI/PlayerHUD.gd" id="3_hud"]
+[ext_resource type="Texture2D" uid="uid://wiq0mic5m6is" path="res://ProjetoPrincipal/Texturas/Collectible.png" id="3_kng3d"]
+[ext_resource type="PackedScene" uid="uid://bd5w7n7gew76f" path="res://ProjetoPrincipal/Reliquias/CollectionGridItem.tscn" id="4_uuja8"]
+[ext_resource type="Texture2D" uid="uid://dpwli04va881g" path="res://ProjetoPrincipal/Texturas/MapItem.png" id="6_lpbfn"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vdqrf"]
+content_margin_left = 2.0
+content_margin_right = 2.0
+bg_color = Color(0, 0, 0, 0.752941)
+
+[node name="Game" type="Node2D" unique_id=895939149]
+script = ExtResource("1_xdpfu")
+starting_map = "res://ProjetoPrincipal/Cenarios/FlorestaInicial/Salas/FL_001_Floresta.tscn"
+
+[node name="SamuraiRenegado" parent="." unique_id=1751422352 instance=ExtResource("2_bam1a")]
+unique_name_in_owner = true
+position = Vector2(368, 248)
+
+[node name="CameraPrincipal" type="Camera2D" parent="SamuraiRenegado" unique_id=892923152]
+
+[node name="InterfaceUsuario" type="CanvasLayer" parent="." unique_id=633539541]
+script = ExtResource("3_hud")
+
+[node name="MargemHUD" type="MarginContainer" parent="InterfaceUsuario" unique_id=623961281]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="PergaminhoStatus" type="VBoxContainer" parent="InterfaceUsuario/MargemHUD" unique_id=1970153210]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_constants/separation = 8
+
+[node name="SeloVida" type="VBoxContainer" parent="InterfaceUsuario/MargemHUD/PergaminhoStatus" unique_id=31181369]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="EtiquetaVida" type="Label" parent="InterfaceUsuario/MargemHUD/PergaminhoStatus/SeloVida" unique_id=1716305986]
+layout_mode = 2
+text = "VITALIDADE"
+
+[node name="BarraVida" type="ProgressBar" parent="InterfaceUsuario/MargemHUD/PergaminhoStatus/SeloVida" unique_id=774929736]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 20)
+layout_mode = 2
+value = 100.0
+show_percentage = false
+
+[node name="TextoVida" type="Label" parent="InterfaceUsuario/MargemHUD/PergaminhoStatus/SeloVida/BarraVida" unique_id=848895237]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "100/100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SeloExperiencia" type="VBoxContainer" parent="InterfaceUsuario/MargemHUD/PergaminhoStatus" unique_id=355192917]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="EtiquetaXP" type="Label" parent="InterfaceUsuario/MargemHUD/PergaminhoStatus/SeloExperiencia" unique_id=295242328]
+layout_mode = 2
+text = "Purificação"
+
+[node name="BarraXP" type="ProgressBar" parent="InterfaceUsuario/MargemHUD/PergaminhoStatus/SeloExperiencia" unique_id=2016059190]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 16)
+layout_mode = 2
+show_percentage = false
+
+[node name="TextoXP" type="Label" parent="InterfaceUsuario/MargemHUD/PergaminhoStatus/SeloExperiencia/BarraXP" unique_id=1100453748]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -8.0
+offset_right = 20.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 12
+text = "0/100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EtiquetaNivel" type="Label" parent="InterfaceUsuario/MargemHUD/PergaminhoStatus" unique_id=902476408]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Grau 1"
+horizontal_alignment = 1
+
+[node name="SistemaMapa" type="CanvasLayer" parent="." unique_id=1975343003]
+
+[node name="JanelaMapaMundi" type="Panel" parent="SistemaMapa" unique_id=1546358892]
+visible = false
+clip_contents = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -240.0
+offset_top = -160.0
+offset_right = 240.0
+offset_bottom = 160.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PorcentagemExploracao" type="Label" parent="SistemaMapa/JanelaMapaMundi" unique_id=1826549410]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "0%"
+
+[node name="LegendaMapa" type="Label" parent="SistemaMapa/JanelaMapaMundi" unique_id=380615903]
+z_index = 5
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -23.0
+offset_right = 40.0
+grow_vertical = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_vdqrf")
+text = "Pressione D para rastreio"
+
+[node name="DesenhoSuperior" type="Control" parent="SistemaMapa/JanelaMapaMundi" unique_id=1014438623]
+z_index = 5
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="GradeColecionaveis" type="PanelContainer" parent="SistemaMapa" unique_id=164676685]
+visible = false
+offset_left = 85.0
+offset_top = 81.0
+offset_right = 153.0
+offset_bottom = 224.0
+
+[node name="LayoutColecionaveis" type="HBoxContainer" parent="SistemaMapa/GradeColecionaveis" unique_id=300975833]
+layout_mode = 2
+
+[node name="ColunaItens" type="VBoxContainer" parent="SistemaMapa/GradeColecionaveis/LayoutColecionaveis" unique_id=111017558]
+layout_mode = 2
+
+[node name="EtiquetaD" type="Label" parent="SistemaMapa/GradeColecionaveis/LayoutColecionaveis/ColunaItens" unique_id=1567745961]
+layout_mode = 2
+text = "D"
+horizontal_alignment = 1
+
+[node name="ItemColecionavel1" parent="SistemaMapa/GradeColecionaveis/LayoutColecionaveis/ColunaItens" unique_id=689310005 instance=ExtResource("4_uuja8")]
+layout_mode = 2
+texture = ExtResource("3_kng3d")
+id = "StartingPoint/./Collectible"
+
+[node name="ItemColecionavel2" parent="SistemaMapa/GradeColecionaveis/LayoutColecionaveis/ColunaItens" unique_id=385020985 instance=ExtResource("4_uuja8")]
+layout_mode = 2
+texture = ExtResource("3_kng3d")
+id = "RelicRoom/./Collectible"
+
+[node name="ItemColecionavel3" parent="SistemaMapa/GradeColecionaveis/LayoutColecionaveis/ColunaItens" unique_id=1403602316 instance=ExtResource("4_uuja8")]
+layout_mode = 2
+texture = ExtResource("3_kng3d")
+id = "Corridor/./Collectible"
+
+[node name="ItemColecionavel4" parent="SistemaMapa/GradeColecionaveis/LayoutColecionaveis/ColunaItens" unique_id=1561531316 instance=ExtResource("4_uuja8")]
+layout_mode = 2
+texture = ExtResource("3_kng3d")
+id = "lava_orb"
+
+[node name="ItemColecionavel5" parent="SistemaMapa/GradeColecionaveis/LayoutColecionaveis/ColunaItens" unique_id=1891261917 instance=ExtResource("4_uuja8")]
+layout_mode = 2
+texture = ExtResource("6_lpbfn")
+id = "RightStaircase/./MapItem"
+
+[node name="ColunaItens2" type="VBoxContainer" parent="SistemaMapa/GradeColecionaveis/LayoutColecionaveis" unique_id=1620923670]
+layout_mode = 2
+
+[node name="EtiquetaS" type="Label" parent="SistemaMapa/GradeColecionaveis/LayoutColecionaveis/ColunaItens2" unique_id=1185785528]
+layout_mode = 2
+text = "S"
+horizontal_alignment = 1
+
+[node name="ItemColecionavel6" parent="SistemaMapa/GradeColecionaveis/LayoutColecionaveis/ColunaItens2" unique_id=2009210456 instance=ExtResource("4_uuja8")]
+layout_mode = 2
+texture = ExtResource("3_kng3d")
+id = "SecretChamber/./Collectible"
+
+[node name="ItemColecionavel7" parent="SistemaMapa/GradeColecionaveis/LayoutColecionaveis/ColunaItens2" unique_id=1944160340 instance=ExtResource("4_uuja8")]
+layout_mode = 2
+texture = ExtResource("3_kng3d")
+id = "LoopRoom1/./Collectible"
+
+[node name="ColunaItens3" type="VBoxContainer" parent="SistemaMapa/GradeColecionaveis/LayoutColecionaveis" unique_id=214665137]
+layout_mode = 2
+
+[node name="EtiquetaR" type="Label" parent="SistemaMapa/GradeColecionaveis/LayoutColecionaveis/ColunaItens3" unique_id=1380991608]
+layout_mode = 2
+text = "R"
+horizontal_alignment = 1
+
+[node name="ItemColecionavel8" parent="SistemaMapa/GradeColecionaveis/LayoutColecionaveis/ColunaItens3" unique_id=1773096437 instance=ExtResource("4_uuja8")]
+layout_mode = 2
+texture = ExtResource("3_kng3d")
+id = "random_collectible"
+
+[node name="ContadorTesouros" type="HBoxContainer" parent="SistemaMapa" unique_id=1200628004]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 48.0
+offset_bottom = 34.0
+
+[node name="IconeTesouro" type="TextureRect" parent="SistemaMapa/ContadorTesouros" unique_id=650743358]
+layout_mode = 2
+texture = ExtResource("3_kng3d")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="QuantidadeTesouros" type="Label" parent="SistemaMapa/ContadorTesouros" unique_id=430617365]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0"
+vertical_alignment = 1

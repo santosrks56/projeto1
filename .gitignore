@@ -1,0 +1,35 @@
+# Godot-specific ignores
+.import/
+.export/
+*.import
+*.export
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.cache
+
+# OS-specific
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE-specific
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Build artifacts
+*.a
+*.lib
+*.dll
+*.dylib
+*.so
+
+# Python cache (for scripts)
+__pycache__/
+*.pyc
+*.pyo
